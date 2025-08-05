@@ -7,9 +7,17 @@ export const path: IApiPathArgs = {
 }
 
 export const getDevelopers: IApiOperationArgsBase = {
-	summary: "Get full list of developers (used by developers management dashboard and contracts management dashboard)",
+	summary: "Get full list of developers and optionally return developer's revenue info (used by developers management dashboard and contracts management dashboard)",
 	path: '/',
 	parameters: {
+		query: {
+			revenue: {
+				name: 'revenue',
+				type: 'boolean',
+				required: false,
+				description: 'Enables picking up inforamtion about developer\'s total revenue across completed contracts',
+			}
+		}
 	},
 	responses: {
 		200: {

@@ -7,4 +7,14 @@ export interface IDeveloper {
 
 	email: string
 
+	revenue?: number
+}
+
+export type ContractStatus = 'pending' | 'completed' | 'ongoing'
+
+export interface IContract {
+	id: number
+	developerId: string
+	status: ContractStatus
+	amount: number
 }
